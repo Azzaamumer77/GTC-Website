@@ -1,0 +1,45 @@
+import type { NextConfig } from "next";
+
+// Set LARAVEL_URL on the server to the internal Laravel address.
+// VPS example:  LARAVEL_URL=http://127.0.0.1:8080
+// Local dev:    uses the XAMPP Apache path below
+const LARAVEL = process.env.LARAVEL_URL ?? "http://localhost/laravel-dummy/public";
+
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "www.google.com",
+        pathname: "/s2/favicons**",
+      },
+      // Allow images served from the same domain's /storage path
+      {
+        protocol: "https",
+        hostname: "globetrekconsultants.com",
+        pathname: "/storage/**",
+      },
+    ],
+  },
+  async rewrites() {
+    return [
+      // /admin  →  Laravel CRM SPA (local dev only; on VPS Nginx handles this)
+      {
+        source: "/admin",
+        destination: `${LARAVEL}/admin`,
+      },
+      // /crm-api/*  →  Laravel API  (browser-side API calls, no CORS needed)
+      {
+        source: "/crm-api/:path*",
+        destination: `${LARAVEL}/api/v1/:path*`,
+      },
+      // /storage/*  →  Laravel uploaded files
+      {
+        source: "/storage/:path*",
+        destination: `${LARAVEL}/storage/:path*`,
+      },
+    ];
+  },
+};
+
+export default nextConfig;

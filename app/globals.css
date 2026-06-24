@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* ── GTC Brand Tokens (from GTCLogo.jpg) ──────────────────────────── */
+@theme inline {
+  /* Brand palette — exact logo extraction */
+  --color-navy:           #111749;   /* dark swoosh / sidebar base */
+  --color-navy-dark:      #0d1240;   /* deeper hover variant */
+  --color-navy-light:     #1a2075;   /* mid navy */
+  --color-gold:           #F5A623;   /* amber swoosh */
+  --color-gold-light:     #f7b840;   /* lighter amber */
+  --color-gold-pale:      #fff8ec;   /* pale amber surface */
+  --color-gtc-blue:       #2B3799;   /* royal blue "Trek" swoosh */
+  --color-gtc-blue-light: #3646b5;   /* lighter royal blue */
+  --color-orange:         #E84520;   /* CTA orange-red "Globe" text */
+  --color-teal:           #5BA8E0;   /* sky blue airplane (secondary accent) */
+  --color-teal-light:     #7bbce8;   /* lighter sky blue */
+
+  /* Neutral */
+  --color-surface:        #F8F9FC;
+  --color-border:         #E5E9F2;
+
+  /* Typography */
+  --font-sans:            var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display:         var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #1a1a2e;
+  background: #ffffff;
+}
+
+/* ── Display font helper ──────────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+
+/* ── Container ────────────────────────────────────────────────────── */
+.container-gtc {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px)  { .container-gtc { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .container-gtc { padding-inline: 3rem; } }
+@media (min-width: 1280px) { .container-gtc { padding-inline: 4rem; } }
+
+/* ── Gradient text ────────────────────────────────────────────────── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F5A623 0%, #f7b840 60%, #ffd270 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Background helpers ───────────────────────────────────────────── */
+.bg-navy-gradient {
+  background: linear-gradient(135deg, #0d1240 0%, #111749 50%, #2B3799 100%);
+}
+
+/* ── Section spacing ──────────────────────────────────────────────── */
+.section-py { padding-top: 5rem; padding-bottom: 5rem; }
+@media (min-width: 1024px) { .section-py { padding-top: 7rem; padding-bottom: 7rem; } }
+
+/* ── Global link/button transitions ──────────────────────────────── */
+a, button {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2B3799; border-radius: 9999px; }
