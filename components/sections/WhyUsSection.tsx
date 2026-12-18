@@ -22,8 +22,8 @@ const PILLARS = [
   },
   {
     icon: GraduationCap,
-    title: "50+ Partner Universities",
-    body: "Direct partnerships with universities in Turkey, UK, Malaysia, Canada and Europe — no middlemen, better offers.",
+    title: "Partner Universities in Turkey",
+    body: "Direct partnerships with universities across Istanbul and Turkey — no middlemen, better offers.",
     color: "text-teal bg-teal/10",
   },
   {

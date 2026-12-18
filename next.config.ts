@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // Turkey-only for now: the multi-country overview goes straight to Turkey.
+    return [{ source: "/destinations", destination: "/destinations/turkey", permanent: false }];
+  },
   async rewrites() {
     return [
       // /admin  →  Laravel CRM SPA (local dev only; on VPS Nginx handles this)

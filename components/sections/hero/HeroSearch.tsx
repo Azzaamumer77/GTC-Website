@@ -1,150 +1,159 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ChevronDown, GraduationCap, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { fetchPrograms } from "@/lib/api";
+import { DEGREES } from "@/lib/programs-data";
 import type { Program } from "@/lib/types";
 
-const QUICK_FILTERS = [
-  { label: "Turkey",   emoji: "🇹🇷", q: "Turkey",   route: "/programs?country=Turkey" },
-  { label: "UK",       emoji: "🇬🇧", q: "UK",       route: "/programs?country=United+Kingdom" },
-  { label: "Malaysia", emoji: "🇲🇾", q: "Malaysia", route: "/programs?country=Malaysia" },
-  { label: "Bachelor", emoji: "📚",   q: "Bachelor", route: "/programs?degree=Bachelor" },
-  { label: "Master",   emoji: "🎓",   q: "Master",   route: "/programs?degree=Master" },
-  { label: "English",  emoji: "🌐",   q: "English",  route: "/programs?language=English" },
+const POPULAR = [
+  "Computer Engineering",
+  "Medicine",
+  "Dentistry",
+  "Business Administration",
+  "Architecture",
+  "Law",
+  "Psychology",
+  "Nursing",
 ];
 
 const MAX_RESULTS = 6;
 
-/* Live match across University, Program, Degree and Country */
-function matchPrograms(programs: Program[], query: string): Program[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return [];
-  return programs
-    .filter((p) =>
-      p.name.toLowerCase().includes(q) ||
-      p.universityName.toLowerCase().includes(q) ||
-      p.degree.toLowerCase().includes(q) ||
-      p.country.toLowerCase().includes(q),
-    )
-    .slice(0, MAX_RESULTS);
+/** Every word typed must appear in the program name, university, city or tags. */
+function matchPrograms(programs: Program[], query: string, degree: string): Program[] {
+  const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const pool = degree ? programs.filter((p) => p.degree === degree) : programs;
+  if (!tokens.length) return pool;
+
+  const scored: { p: Program; score: number }[] = [];
+  for (const p of pool) {
+    const name = p.name.toLowerCase();
+    const hay  = `${name} ${p.universityName} ${p.city} ${p.tags.join(" ")}`.toLowerCase();
+    if (!tokens.every((t) => hay.includes(t))) continue;
+    // programs whose *name* starts with / contains the query rank first
+    const score = name.startsWith(tokens[0]) ? 0 : tokens.every((t) => name.includes(t)) ? 1 : 2;
+    scored.push({ p, score });
+  }
+  return scored.sort((a, b) => a.score - b.score).map((s) => s.p);
 }
 
-const DEGREE_COLOUR: Record<string, string> = {
-  Bachelor: "bg-gtc-blue/15 text-sky-200",
-  Master:   "bg-teal/20     text-teal-100",
-  PhD:      "bg-purple-500/20 text-purple-100",
-  Diploma:  "bg-gold/20     text-gold",
-};
-
 export default function HeroSearch() {
-  const router = useRouter();
-  const [query,       setQuery]       = useState("");
-  const [focused,     setFocused]     = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const [programs,    setPrograms]    = useState<Program[]>([]);
+  const router   = useRouter();
+  const listId   = useId();
+  const [degree,   setDegree]   = useState("");
+  const [query,    setQuery]    = useState("");
+  const [focused,  setFocused]  = useState(false);
+  const [active,   setActive]   = useState(-1);
+  const [programs, setPrograms] = useState<Program[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef  = useRef<HTMLDivElement>(null);
 
-  /* Load live programs from the backend once */
   useEffect(() => {
     let alive = true;
     fetchPrograms().then((p) => { if (alive) setPrograms(p); });
     return () => { alive = false; };
   }, []);
 
-  const results  = useMemo(() => matchPrograms(programs, query), [programs, query]);
-  const showDrop = focused && query.trim().length > 0;
+  const matches = useMemo(() => matchPrograms(programs, query, degree), [programs, query, degree]);
+  const results = useMemo(() => (query.trim() ? matches.slice(0, MAX_RESULTS) : []), [matches, query]);
+  const open    = focused && (query.trim().length > 0 || programs.length > 0);
 
-  /* close on outside click */
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setFocused(false);
-        setActiveIndex(-1);
+        setActive(-1);
       }
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  function handleKeyDown(e: React.KeyboardEvent) {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveIndex((i) => Math.min(i + 1, results.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveIndex((i) => Math.max(i - 1, -1));
-    } else if (e.key === "Enter") {
-      if (activeIndex >= 0 && results[activeIndex]) {
-        gotoProgram(results[activeIndex]);
-      } else {
-        doSearch();
-      }
-    } else if (e.key === "Escape") {
-      setFocused(false);
-      setActiveIndex(-1);
-    }
+  function go(q: string, d = degree) {
+    const params = new URLSearchParams();
+    if (q.trim()) params.set("q", q.trim());
+    if (d)        params.set("degree", d);
+    setFocused(false);
+    router.push(`/programs${params.size ? `?${params}` : ""}`);
   }
 
-  function gotoProgram(p: Program) {
+  function pick(p: Program) {
     setFocused(false);
-    setActiveIndex(-1);
+    setActive(-1);
     router.push(`/programs/${p.slug}`);
   }
 
-  function doSearch() {
-    if (!query.trim()) return;
-    setFocused(false);
-    router.push(`/programs?q=${encodeURIComponent(query.trim())}`);
-  }
-
-  function applyFilter(f: { route: string }) {
-    router.push(f.route);
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setFocused(true);
+      setActive((i) => Math.min(i + 1, results.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((i) => Math.max(i - 1, -1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (active >= 0 && results[active]) pick(results[active]);
+      else go(query);
+    } else if (e.key === "Escape") {
+      setFocused(false);
+      setActive(-1);
+    }
   }
 
   return (
-    <div ref={wrapRef} className="w-full">
-      {/* ── Input row ───────────────────────────────────────────────── */}
+    <div ref={wrapRef} className="relative w-full">
+      {/* ── Search bar: Degree type | free text | Search ─────────────── */}
       <div
         className={cn(
-          "flex items-stretch gap-0 rounded-2xl overflow-hidden transition-all duration-200",
-          "bg-white/12 backdrop-blur-md border",
-          focused
-            ? "border-gold/60 shadow-[0_0_0_3px_rgba(200,150,26,0.18)]"
-            : "border-white/25 hover:border-white/40",
+          "grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 p-3 rounded-2xl",
+          "bg-white/95 shadow-2xl border transition-shadow",
+          focused ? "border-gold shadow-[0_0_0_4px_rgba(245,166,35,0.25)]" : "border-white/60",
         )}
+        role="search"
       >
-        <div className="flex items-center gap-3 flex-1 px-5 py-4">
-          <Search
-            size={20}
-            className={cn("flex-shrink-0 transition-colors", focused ? "text-gold" : "text-white/50")}
-          />
+        {/* Degree type */}
+        <div className="relative">
+          <select
+            value={degree}
+            onChange={(e) => { setDegree(e.target.value); setActive(-1); }}
+            aria-label="Degree type"
+            className="w-full h-12 pl-4 pr-9 rounded-xl bg-white border border-border text-[15px] font-medium text-navy outline-none focus:border-navy/40 appearance-none cursor-pointer"
+          >
+            <option value="">All degrees</option>
+            {DEGREES.map((d) => <option key={d} value={d}>{d}</option>)}
+          </select>
+          <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-navy/45" />
+        </div>
+
+        {/* Free-text search */}
+        <div className="relative">
+          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-navy/40" />
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
             value={query}
-            onChange={(e) => { setQuery(e.target.value); setActiveIndex(-1); }}
+            onChange={(e) => { setQuery(e.target.value); setActive(-1); setFocused(true); }}
             onFocus={() => setFocused(true)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search by university, program, degree or country…"
-            aria-label="Search by university, program, degree or country"
+            onKeyDown={onKeyDown}
+            placeholder="Type a degree or subject, e.g. Computer Engineering"
+            aria-label="Search programs"
             aria-autocomplete="list"
-            aria-expanded={showDrop}
-            className={cn(
-              "flex-1 bg-transparent text-white placeholder:text-white/45 outline-none",
-              "text-[15px] sm:text-base font-medium min-w-0",
-            )}
+            aria-expanded={open}
+            aria-controls={listId}
             autoComplete="off"
+            className="w-full h-12 pl-11 pr-10 rounded-xl bg-white border border-border text-[15px] font-medium text-navy placeholder:text-navy/40 outline-none focus:border-navy/40"
           />
           {query && (
             <button
-              onClick={() => { setQuery(""); setActiveIndex(-1); inputRef.current?.focus(); }}
+              type="button"
+              onClick={() => { setQuery(""); setActive(-1); inputRef.current?.focus(); }}
               aria-label="Clear search"
-              className="text-white/40 hover:text-white/80 transition-colors flex-shrink-0"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-navy/40 hover:text-navy/70"
             >
               <X size={16} />
             </button>
@@ -152,110 +161,99 @@ export default function HeroSearch() {
         </div>
 
         <button
-          onClick={doSearch}
-          aria-label="Search"
-          className={cn(
-            "px-5 sm:px-7 flex items-center gap-2 font-bold text-sm flex-shrink-0",
-            "bg-gold hover:bg-gold-light text-white transition-colors border-l border-gold/40",
-          )}
+          type="button"
+          onClick={() => go(query)}
+          className="h-12 px-8 rounded-xl bg-gold hover:bg-gold-light text-white font-bold text-[15px] flex items-center justify-center gap-2 transition-colors"
         >
-          <span className="hidden sm:inline">Search</span>
-          <ArrowRight size={16} />
+          <Search size={18} /> Search
         </button>
       </div>
 
-      {/* ── Live results dropdown ────────────────────────────────────── */}
+      {/* ── Suggestions ──────────────────────────────────────────────── */}
       <AnimatePresence>
-        {showDrop && (
+        {open && (
           <motion.div
+            id={listId}
             role="listbox"
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 right-0 mt-2 z-50 rounded-2xl overflow-hidden shadow-2xl border border-white/15 backdrop-blur-xl bg-navy-dark/90"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.15 }}
+            className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl overflow-hidden bg-white shadow-2xl border border-border text-left"
           >
-            {results.length > 0 ? (
-              <>
-                <div className="px-4 pt-3 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-white/30">
-                  {results.length} match{results.length !== 1 ? "es" : ""}
-                </div>
-                {results.map((p, idx) => {
-                  const isActive = idx === activeIndex;
-                  return (
+            {query.trim() ? (
+              results.length > 0 ? (
+                <>
+                  <p className="px-4 pt-3 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-navy/40">
+                    {matches.length} program{matches.length !== 1 ? "s" : ""} found
+                  </p>
+                  {results.map((p, i) => (
                     <button
                       key={p.id}
+                      type="button"
                       role="option"
-                      aria-selected={isActive}
-                      onMouseEnter={() => setActiveIndex(idx)}
-                      onMouseDown={(e) => { e.preventDefault(); gotoProgram(p); }}
+                      aria-selected={i === active}
+                      onMouseEnter={() => setActive(i)}
+                      onMouseDown={(e) => { e.preventDefault(); pick(p); }}
                       className={cn(
-                        "w-full text-left px-4 py-3 transition-colors border-t border-white/5 first:border-t-0",
-                        isActive ? "bg-white/10" : "hover:bg-white/5",
+                        "w-full text-left px-4 py-3 border-t border-border/60 first:border-t-0 transition-colors",
+                        i === active ? "bg-surface" : "hover:bg-surface",
                       )}
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0 flex-1">
-                          {/* Program */}
-                          <p className="text-sm font-semibold text-white truncate">{p.name}</p>
-                          {/* University + Country */}
-                          <p className="text-xs text-white/50 truncate mt-0.5">
-                            {p.universityName} · {p.country}
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-navy truncate">{p.name}</p>
+                          <p className="text-xs text-navy/55 truncate mt-0.5">
+                            {p.universityName} · {p.city} · {p.language}
                           </p>
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
-                          {/* Degree */}
-                          <span className={cn(
-                            "text-[10px] font-bold px-2 py-0.5 rounded-full",
-                            DEGREE_COLOUR[p.degree] ?? "bg-white/10 text-white/70",
-                          )}>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gtc-blue/10 text-gtc-blue">
                             {p.degree}
                           </span>
-                          {/* Tuition Fee */}
-                          <span className="text-xs font-bold text-gold whitespace-nowrap">
-                            {p.tuitionDisplay}
-                          </span>
+                          <span className="text-xs font-bold text-orange whitespace-nowrap">{p.tuitionDisplay}</span>
                         </div>
                       </div>
                     </button>
-                  );
-                })}
-              </>
+                  ))}
+                  <button
+                    type="button"
+                    onMouseDown={(e) => { e.preventDefault(); go(query); }}
+                    className="w-full px-4 py-3 border-t border-border text-left text-sm font-semibold text-gtc-blue hover:bg-surface flex items-center gap-2"
+                  >
+                    <Search size={14} />
+                    See all {matches.length} result{matches.length !== 1 ? "s" : ""} for &ldquo;{query.trim()}&rdquo;
+                  </button>
+                </>
+              ) : (
+                <div className="px-4 py-5 text-sm text-navy/60">
+                  No programs match &ldquo;{query}&rdquo;{degree ? ` at ${degree} level` : ""}. Try a broader word
+                  like &ldquo;engineering&rdquo;, or{" "}
+                  <a href="/contact" className="font-semibold text-gtc-blue underline">ask a counsellor</a>.
+                </div>
+              )
             ) : (
-              <div className="px-4 py-4 text-sm text-white/50">
-                No programs match &ldquo;{query}&rdquo; yet.
+              <div className="p-4">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-navy/40 mb-2.5">
+                  Popular searches
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {POPULAR.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onMouseDown={(e) => { e.preventDefault(); setQuery(s); inputRef.current?.focus(); }}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-surface hover:bg-gtc-blue/10 text-navy border border-border transition-colors"
+                    >
+                      <GraduationCap size={12} className="text-gtc-blue" /> {s}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
-
-            <div className="px-4 py-3 border-t border-white/10">
-              <button
-                onMouseDown={(e) => { e.preventDefault(); doSearch(); }}
-                className="text-xs text-gold hover:text-gold-light font-semibold flex items-center gap-1"
-              >
-                <Search size={11} />
-                See all results for &ldquo;{query}&rdquo;
-              </button>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* ── Quick filter chips ───────────────────────────────────────── */}
-      <div className="flex items-center flex-wrap gap-2 mt-3">
-        <span className="text-[11px] text-white/35 font-medium uppercase tracking-wider">Quick:</span>
-        {QUICK_FILTERS.map((f) => (
-          <button
-            key={f.label}
-            onClick={() => applyFilter(f)}
-            className={cn(
-              "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all",
-              "bg-white/10 hover:bg-white/20 text-white/75 hover:text-white border border-white/15",
-            )}
-          >
-            <span>{f.emoji}</span> {f.label}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

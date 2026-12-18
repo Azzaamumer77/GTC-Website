@@ -98,6 +98,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      // Intentional: start every open with an empty query.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery("");
       setActive(-1);
       const t = setTimeout(() => inputRef.current?.focus(), 80);
