@@ -209,7 +209,7 @@ export default function CareersPage() {
             </p>
             <h2 className="text-3xl font-bold text-navy font-display">Company Culture</h2>
             <p className="text-navy/50 text-sm mt-3 max-w-lg mx-auto">
-              We're not a factory. We're a team of counsellors, marketers, and operators who genuinely care about students&apos; futures.
+              We&apos;re not a factory. We&apos;re a team of counsellors, marketers, and operators who genuinely care about students&apos; futures.
             </p>
           </div>
 

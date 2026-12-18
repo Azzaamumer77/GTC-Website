@@ -98,6 +98,8 @@ export default function ProgramsSearch() {
   /* ── Bootstrap from URL params + fetch live programs ────────── */
   useEffect(() => {
     const fromUrl = paramsToFilters(searchParams as unknown as URLSearchParams);
+    // Intentional one-time bootstrap from the URL on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFilters((f) => ({ ...f, ...fromUrl }));
     fetchPrograms().then((p) => { setPrograms(p); setMounted(true); });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -106,6 +108,8 @@ export default function ProgramsSearch() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem("gtc_saved_programs");
+      // Intentional: hydrate from localStorage after mount (SSR has no storage).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (raw) setSavedIds(new Set(JSON.parse(raw) as string[]));
     } catch { /* ignore */ }
   }, []);
@@ -156,7 +160,7 @@ export default function ProgramsSearch() {
   const toggleSave = useCallback((p: Program) => {
     setSavedIds((prev) => {
       const next = new Set(prev);
-      next.has(p.id) ? next.delete(p.id) : next.add(p.id);
+      if (next.has(p.id)) next.delete(p.id); else next.add(p.id);
       try { localStorage.setItem("gtc_saved_programs", JSON.stringify([...next])); } catch { /* ignore */ }
       return next;
     });

@@ -17,9 +17,7 @@ type FormData = {
 };
 type FieldErrors = Partial<Record<keyof FormData, string>>;
 
-const DESTINATIONS = [
-  "Turkey", "United Kingdom", "Malaysia", "Canada", "Europe", "Not sure yet",
-];
+const DESTINATIONS = ["Turkey", "Not sure yet"];
 
 const EMPTY: FormData = {
   name: "", phone: "", email: "", destination: "",
@@ -81,17 +79,19 @@ export default function InquiryForm({ variant, onSuccess, autoFocusFirst, classN
     if (errors[field]) setErrors(e => ({ ...e, [field]: undefined }));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const errs = validate(form);
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setLoading(true);
     setSubmitError(null);
+    const honeypot =
+      (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
     try {
       const res = await fetch("/api/inquiries", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ type: variant, ...form }),
+        body:    JSON.stringify({ type: variant, ...form, website: honeypot }),
       });
       if (!res.ok) throw new Error();
       setSubmitted(true);
@@ -135,6 +135,16 @@ export default function InquiryForm({ variant, onSuccess, autoFocusFirst, classN
   /* ── Form ────────────────────────────────────────────────────── */
   return (
     <form onSubmit={handleSubmit} noValidate className={cn("space-y-4", className)}>
+
+      {/* Honeypot — hidden from people, bots fill it */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
 
       {/* Row 1: Name + Phone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -19,30 +19,7 @@ const DESTINATIONS = [
     href: "/destinations/turkey",
     universities: ["Istanbul University", "Middle East Technical University", "Bogazici University"],
   },
-  {
-    flag: "🇬🇧", country: "United Kingdom",
-    tagline: "Centuries of academic excellence",
-    href: "/destinations/uk",
-    universities: ["University of Manchester", "University of Leeds", "Sheffield Hallam University"],
-  },
-  {
-    flag: "🇲🇾", country: "Malaysia",
-    tagline: "Affordable quality in the heart of Asia",
-    href: "/destinations/malaysia",
-    universities: ["University of Malaya", "Universiti Putra Malaysia", "HELP University"],
-  },
-  {
-    flag: "🇨🇦", country: "Canada",
-    tagline: "Innovation and multicultural excellence",
-    href: "/destinations/canada",
-    universities: ["University of Toronto", "UBC", "McMaster University"],
-  },
-  {
-    flag: "🇪🇺", country: "Europe",
-    tagline: "Diverse pathways across top EU nations",
-    href: "/destinations/europe",
-    universities: ["University of Vienna", "Prague University", "Jagiellonian University"],
-  },
+  /* Turkey-only for now — re-add other destinations once their programs are in the CRM. */
 ];
 
 const NAV_LINKS = [
@@ -75,6 +52,8 @@ export default function Header() {
 
   /* ── Close mega menu on route change ─────────────────────────── */
   useEffect(() => {
+    // Intentional: reset UI state when navigation happens.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMegaOpen(false);
     setMobileOpen(false);
   }, [pathname]);

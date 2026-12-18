@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
+import Analytics from "@/components/layout/Analytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,12 +32,12 @@ export const metadata: Metadata = {
     template: "%s | GlobeTrek Consultants",
   },
   description:
-    "Pakistan's trusted study-abroad consultancy. Expert guidance for admissions in Turkey, UK, Malaysia, Canada & Europe. Free consultation available.",
+    "Pakistan's trusted study-abroad consultancy. Expert guidance for university admissions in Turkey. Free consultation available.",
   keywords: [
     "study abroad Pakistan",
     "university admissions consultant",
     "study in Turkey",
-    "study in UK",
+    "Turkey universities for Pakistani students",
     "student visa Pakistan",
     "scholarship guidance",
     "GlobeTrek Consultants",
@@ -48,13 +49,11 @@ export const metadata: Metadata = {
     title: "GlobeTrek Consultants — Study Abroad Experts",
     description:
       "Expert guidance for international university admissions and student visas.",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "GlobeTrek Consultants" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "GlobeTrek Consultants",
     description: "Pakistan's trusted study-abroad experts.",
-    images: ["/og-image.jpg"],
   },
   icons: {
     icon: "/GTCLogo.jpg",
@@ -78,6 +77,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingActions />
+        <Analytics />
       </body>
     </html>
   );

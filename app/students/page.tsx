@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Star } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -400,12 +401,12 @@ export default function StudentsPage() {
               </svg>
               Talk to a Counsellor
             </a>
-            <a
+            <Link
               href="/programs"
               className="px-6 py-3 rounded-xl border border-navy/20 text-navy font-semibold text-sm hover:bg-navy hover:text-white hover:border-navy transition-all"
             >
               Browse Programs
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,17 +1,44 @@
 "use client";
 
-import { Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import { useState } from "react";
 
 export default function NewsletterForm() {
-  const [email, setEmail]       = useState("");
+  const [email,     setEmail]     = useState("");
+  const [loading,   setLoading]   = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error,     setError]     = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email) return;
-    setSubmitted(true);
-    setEmail("");
+    if (!email.trim() || loading) return;
+    const honeypot =
+      (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    setLoading(true);
+    setError(null);
+    try {
+      /* Subscribers are stored as CRM leads tagged "Newsletter signup" */
+      const res = await fetch("/api/inquiries", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type:        "contact",
+          name:        "Newsletter subscriber",
+          phone:       "-",
+          email:       email.trim(),
+          destination: "Turkey",
+          message:     "Newsletter signup (website footer)",
+          website:     honeypot,
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setSubmitted(true);
+      setEmail("");
+    } catch {
+      setError("Could not subscribe right now. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   if (submitted) {
@@ -26,6 +53,14 @@ export default function NewsletterForm() {
     <form onSubmit={handleSubmit} className="flex w-full md:w-auto gap-2 flex-wrap">
       <label htmlFor="footer-email" className="sr-only">Email address</label>
       <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
+      <input
         id="footer-email"
         type="email"
         value={email}
@@ -36,10 +71,12 @@ export default function NewsletterForm() {
       />
       <button
         type="submit"
-        className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold hover:bg-gold-light text-white text-sm font-semibold flex-shrink-0"
+        disabled={loading}
+        className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold hover:bg-gold-light disabled:opacity-65 text-white text-sm font-semibold flex-shrink-0"
       >
-        <Send size={14} /> Subscribe
+        {loading ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} Subscribe
       </button>
+      {error && <p className="w-full text-xs text-red-300" role="alert">{error}</p>}
     </form>
   );
 }

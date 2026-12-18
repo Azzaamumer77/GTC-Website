@@ -1,6 +1,8 @@
 ﻿import type { Program } from "./types";
 
-export const PROGRAMS: Program[] = [
+import { normalizeProgram } from "./programs-format";
+
+const RAW_PROGRAMS: Program[] = [
   {
     id: "1",
     slug: "gastronomy-and-culinary-arts-tr-bachelor-iku",
@@ -24176,13 +24178,11 @@ export const PROGRAMS: Program[] = [
   },
 ];
 
-export const COUNTRIES = [
-  "Turkey",
-  "United Kingdom",
-  "Malaysia",
-  "Canada",
-  "Europe",
-];
+/** Public list: tuition text normalised (fixes the broken "\{fee}/yr" literals). */
+export const PROGRAMS: Program[] = RAW_PROGRAMS.map(normalizeProgram);
+
+/** Turkey-only for now. Re-add other destinations once their programs exist. */
+export const COUNTRIES = ["Turkey"];
 
 export const DEGREES = ["Bachelor", "Master", "PhD", "Associate"];
 

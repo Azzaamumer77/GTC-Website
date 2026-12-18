@@ -23,11 +23,8 @@ const SERVICE_LINKS = [
 
 const DESTINATION_LINKS = [
   { label: "Study in Turkey",   href: "/destinations/turkey",   flag: "🇹🇷" },
-  { label: "Study in UK",       href: "/destinations/uk",       flag: "🇬🇧" },
-  { label: "Study in Malaysia", href: "/destinations/malaysia", flag: "🇲🇾" },
-  { label: "Study in Canada",   href: "/destinations/canada",   flag: "🇨🇦" },
-  { label: "Study in Europe",   href: "/destinations/europe",   flag: "🇪🇺" },
-  { label: "All Destinations",  href: "/destinations",          flag: "🌍" },
+  { label: "Browse Programs",   href: "/programs",              flag: "🎓" },
+  { label: "Universities",      href: "/universities",          flag: "🏛️" },
 ];
 
 const SOCIALS = [

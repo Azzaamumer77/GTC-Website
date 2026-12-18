@@ -1,6 +1,7 @@
 import type { Program, University, Blog, BlogCategory } from "@/lib/types";
 import { PROGRAMS as STATIC_PROGRAMS } from "@/lib/programs-data";
 import { UNIVERSITIES as STATIC_UNIVERSITIES } from "@/lib/universities-data";
+import { normalizeProgram } from "@/lib/programs-format";
 
 // Server-side (SSR/ISR): talk directly to Laravel via LARAVEL_API_URL (set on VPS).
 // Client-side (browser): use /crm-api which Next.js proxies to Laravel — no CORS needed.
@@ -16,7 +17,7 @@ export async function fetchPrograms(): Promise<Program[]> {
     });
     if (!res.ok) return STATIC_PROGRAMS;
     const data = await res.json();
-    return ((data.data as Program[]) ?? STATIC_PROGRAMS);
+    return ((data.data as Program[] | undefined)?.map(normalizeProgram) ?? STATIC_PROGRAMS);
   } catch {
     return STATIC_PROGRAMS;
   }
@@ -29,7 +30,7 @@ export async function fetchProgram(slug: string): Promise<Program | null> {
     });
     if (!res.ok) return STATIC_PROGRAMS.find((p) => p.slug === slug) ?? null;
     const data = await res.json();
-    return (data.data ?? null) as Program | null;
+    return data.data ? normalizeProgram(data.data as Program) : null;
   } catch {
     return STATIC_PROGRAMS.find((p) => p.slug === slug) ?? null;
   }
@@ -72,7 +73,8 @@ export async function fetchUniversityPrograms(universityId: string): Promise<Pro
     });
     if (!res.ok) return STATIC_PROGRAMS.filter((p) => p.universityId === universityId);
     const data = await res.json();
-    return ((data.data as Program[]) ?? STATIC_PROGRAMS.filter((p) => p.universityId === universityId));
+    return ((data.data as Program[] | undefined)?.map(normalizeProgram)
+      ?? STATIC_PROGRAMS.filter((p) => p.universityId === universityId));
   } catch {
     return STATIC_PROGRAMS.filter((p) => p.universityId === universityId);
   }
