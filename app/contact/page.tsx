@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin } from "lucide-react";
 import InquiryForm from "@/components/forms/InquiryForm";
+import { PROGRAMS } from "@/lib/programs-data";
+import { ADDRESS, EMAIL, PHONE_DISPLAY, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us — GlobeTrek Consultants",
+  title: "Contact Us",
   description:
     "Get in touch with GlobeTrek Consultants. Our counsellors are available Mon–Sat to guide you through every step of your study-abroad journey.",
   alternates: { canonical: "/contact" },
@@ -12,30 +14,23 @@ export const metadata: Metadata = {
 /* ── Contact details ────────────────────────────────────────────── */
 const CONTACT_ITEMS = [
   {
-    icon: Phone,
-    label: "Phone",
-    value: "+92 300 123 4567",
-    sub: "Mon – Sat, 9 am – 6 pm PKT",
-    href: "tel:+923001234567",
-  },
-  {
     icon: "whatsapp" as const,
-    label: "WhatsApp",
-    value: "+92 323 848 9843",
-    sub: "Quick replies, all week",
-    href: "https://wa.me/923238489843",
+    label: "Phone / WhatsApp",
+    value: PHONE_DISPLAY,
+    sub: "Call or message us on WhatsApp",
+    href: waLink(),
   },
   {
     icon: Mail,
     label: "Email",
-    value: "info@globetrekconsultants.com",
+    value: EMAIL,
     sub: "We reply within 24 hours",
-    href: "mailto:info@globetrekconsultants.com",
+    href: `mailto:${EMAIL}`,
   },
   {
     icon: MapPin,
     label: "Office",
-    value: "Office 12, Plaza 27, Gulberg III, Lahore",
+    value: ADDRESS,
     sub: null,
     href: null,
   },
@@ -49,10 +44,9 @@ const WHATSAPP_ICON = (
 
 /* ── Stats row ──────────────────────────────────────────────────── */
 const STATS = [
-  { value: "5,000+", label: "Students Helped" },
-  { value: "10+",    label: "Years Experience" },
-  { value: "24 hrs", label: "Response Time"    },
-  { value: "98%",    label: "Visa Success Rate" },
+  { value: PROGRAMS.length.toLocaleString("en-US"), label: "Programs in Turkey" },
+  { value: String(new Set(PROGRAMS.map((p) => p.universityId)).size), label: "Partner Universities" },
+  { value: "24 hrs", label: "Response Time" },
 ];
 
 export default function ContactPage() {

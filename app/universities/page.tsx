@@ -4,9 +4,9 @@ import UniversitySearch from "@/components/universities/UniversitySearch";
 import { fetchPrograms } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "Partner Universities — GlobeTrek Consultants",
+  title: "Partner Universities",
   description:
-    "Explore our network of 20+ partner universities across Turkey, UK, Malaysia, Canada, and Europe. Find the right university for your academic goals.",
+    "Explore our partner universities in Turkey. Find the right university for your academic goals.",
   alternates: { canonical: "/universities" },
 };
 

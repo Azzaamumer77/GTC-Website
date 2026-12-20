@@ -14,19 +14,20 @@ import {
   Star,
   Users,
 } from "lucide-react";
+import { PROGRAMS } from "@/lib/programs-data";
 
 export const metadata: Metadata = {
-  title: "About Us — GlobeTrek Consultants",
+  title: "About Us",
   description:
-    "GlobeTrek Consultants is Pakistan's leading Turkey-specialist study-abroad consultancy. Based in Lahore, we have placed 5,000+ students in Turkish universities with a 98% visa approval rate.",
+    "GlobeTrek Consultants is a Lahore-based study-abroad consultancy specialising in Turkey. We guide Pakistani students from university selection and admission to visa, arrival and residence permit.",
   alternates: { canonical: "/about" },
 };
 
+/* Computed from the real program catalogue — no hand-typed claims. */
 const STATS = [
-  { value: "5,000+", label: "Students Placed"    },
-  { value: "98%",    label: "Visa Approval Rate" },
-  { value: "20+",    label: "Partner Universities" },
-  { value: "10+",    label: "Years of Experience" },
+  { value: PROGRAMS.length.toLocaleString("en-US"),                      label: "Programs in Turkey"   },
+  { value: String(new Set(PROGRAMS.map((p) => p.universityId)).size),    label: "Partner Universities" },
+  { value: "4",                                                          label: "Degree Levels"        },
 ];
 
 const VALUES = [
@@ -43,7 +44,7 @@ const VALUES = [
   {
     icon:  Award,
     title: "Excellence",
-    body:  "Our 98% first-time visa approval rate is not an accident. It comes from our team's obsessive attention to documentation detail and deep familiarity with Turkish embassy requirements.",
+    body:  "Strong applications come from careful attention to documentation detail and deep familiarity with Turkish university and embassy requirements. We hold ourselves to that standard on every file.",
   },
   {
     icon:  Globe,
@@ -78,11 +79,7 @@ const TEAM = [
 
 const MILESTONES = [
   { year: "2014", event: "GlobeTrek founded in Lahore with a focus on Turkey study consultancy" },
-  { year: "2016", event: "First 100 students placed at Turkish universities" },
-  { year: "2018", event: "Formal partnership agreements signed with 10+ Turkish institutions" },
   { year: "2020", event: "Expanded to full-service model: admissions, visa, airport pickup, TRC, housing" },
-  { year: "2022", event: "2,500th student placed — surpassing all Turkey-focused Pakistan consultancies" },
-  { year: "2024", event: "5,000+ cumulative students placed; 98% visa approval rate maintained" },
 ];
 
 export default function AboutPage() {
@@ -105,14 +102,14 @@ export default function AboutPage() {
             className="font-display font-bold text-white mb-4 leading-tight"
             style={{ fontSize: "clamp(1.75rem, 4vw, 3rem)" }}
           >
-            Pakistan&apos;s Most Trusted
+            Your Specialists for
             <br className="hidden sm:block" />
-            Turkey Study Consultancy
+            Studying in Turkey
           </h1>
           <p className="text-white/55 text-[15px] max-w-xl mb-10 leading-relaxed">
-            Since 2014, GlobeTrek Consultants has helped over 5,000 Pakistani students
-            build their futures at Turkey&apos;s best universities. We are not a generic
-            study-abroad agent — we are Turkey specialists.
+            Since 2014, GlobeTrek Consultants has helped Pakistani students build their
+            futures at Turkish universities. We are not a generic study-abroad agent —
+            we are Turkey specialists.
           </p>
           <div className="flex flex-wrap gap-8">
             {STATS.map((s) => (
@@ -176,7 +173,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Values ────────────────────────────────────────────────── */}
-      <section className="bg-surface py-14 lg:py-20">
+      <section id="why-us" className="bg-surface py-14 lg:py-20">
         <div className="container-gtc">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-bold uppercase tracking-widest text-gold/80 mb-3">What We Stand For</p>
@@ -205,7 +202,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Team ──────────────────────────────────────────────────── */}
-      <section className="bg-white py-14 lg:py-20">
+      <section id="team" className="bg-white py-14 lg:py-20">
         <div className="container-gtc">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-bold uppercase tracking-widest text-gold/80 mb-3">The People Behind GlobeTrek</p>
@@ -244,7 +241,7 @@ export default function AboutPage() {
               className="font-display font-bold text-navy leading-tight"
               style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)" }}
             >
-              A Decade of Student Placements
+              Our Journey
             </h2>
           </div>
           <div className="max-w-2xl mx-auto">
@@ -287,7 +284,7 @@ export default function AboutPage() {
               <div className="space-y-4">
                 {[
                   { icon: MapPin,        label: "Address",       value: "Lahore, Punjab, Pakistan" },
-                  { icon: Phone,         label: "WhatsApp",      value: "+92 323 848 9843"          },
+                  { icon: Phone,         label: "WhatsApp",      value: "+92 323 8489843"          },
                   { icon: Building2,     label: "Hours",         value: "Mon–Sat, 10am–7pm PKT"    },
                   { icon: Star,          label: "Languages",     value: "Urdu, English"            },
                 ].map((item) => {

@@ -61,14 +61,16 @@ export type InquiryVariant = "contact" | "consultation";
 
 type Props = {
   variant:         InquiryVariant;
+  /** Pre-filled values, e.g. the program the visitor clicked "Apply" on. */
+  initial?:        Partial<FormData>;
   onSuccess?:      () => void;
   autoFocusFirst?: boolean;
   className?:      string;
 };
 
 /* ── Component ──────────────────────────────────────────────────── */
-export default function InquiryForm({ variant, onSuccess, autoFocusFirst, className }: Props) {
-  const [form,        setForm]        = useState<FormData>(EMPTY);
+export default function InquiryForm({ variant, initial, onSuccess, autoFocusFirst, className }: Props) {
+  const [form,        setForm]        = useState<FormData>({ ...EMPTY, ...initial });
   const [errors,      setErrors]      = useState<FieldErrors>({});
   const [loading,     setLoading]     = useState(false);
   const [submitted,   setSubmitted]   = useState(false);
@@ -165,7 +167,7 @@ export default function InquiryForm({ variant, onSuccess, autoFocusFirst, classN
             autoComplete="tel"
             value={form.phone}
             onChange={e => patch("phone", e.target.value)}
-            placeholder="+92 300 123 4567"
+            placeholder="+92 3XX XXXXXXX"
             className={cls(!!errors.phone)}
           />
         </Field>

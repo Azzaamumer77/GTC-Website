@@ -23,7 +23,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Turkey-only for now: the multi-country overview goes straight to Turkey.
-    return [{ source: "/destinations", destination: "/destinations/turkey", permanent: false }];
+    return [
+      { source: "/destinations", destination: "/destinations/turkey", permanent: false },
+      // Other countries are not offered yet — send visitors to the Turkey page
+      ...["uk", "malaysia", "canada", "europe"].map((slug) => ({
+        source: "/destinations/" + slug,
+        destination: "/destinations/turkey",
+        permanent: false,
+      })),
+      // Old per-service URLs → sections of the single /services page
+      { source: "/services/:slug(admissions|visa|airport|scholarships|test-prep|pre-departure)", destination: "/services#:slug", permanent: false },
+      { source: "/testimonials", destination: "/students", permanent: false },
+    ];
   },
   async rewrites() {
     return [

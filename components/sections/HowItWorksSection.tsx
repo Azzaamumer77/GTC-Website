@@ -17,14 +17,14 @@ const STEPS = [
   {
     num: "03",
     title: "Application & Admission",
-    body: "We prepare and submit your complete application package. Our 95%+ admission success rate speaks for itself.",
+    body: "We prepare and submit your complete application package and follow up with the university until you receive your offer.",
     cta: null,
   },
   {
     num: "04",
     title: "Visa Filing & Pre-Departure",
     body: "End-to-end visa documentation, interview coaching, and a full pre-departure briefing before you fly.",
-    cta: { label: "Learn more", href: "/services/visa" },
+    cta: { label: "Learn more", href: "/services#visa" },
   },
 ];
 

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Blog — Study in Turkey Guides | GlobeTrek Consultants",
+  title: "Blog — Study in Turkey Guides",
   description:
     "Expert guides for Pakistani students on studying in Turkey. University rankings, scholarships, visa process, cost of living, and student life — all covered.",
   alternates: { canonical: "/blog" },

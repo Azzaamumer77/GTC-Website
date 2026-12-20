@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { waLink } from "@/lib/site";
 
 export default function CtaBannerSection() {
   return (
@@ -32,7 +33,7 @@ export default function CtaBannerSection() {
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <a
-              href="https://wa.me/923001234567"
+              href={waLink()}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 px-8 py-4 rounded-xl border border-white/25 hover:border-white/50 text-white hover:bg-white/10 font-semibold text-sm transition-all w-full sm:w-auto justify-center backdrop-blur-sm"
@@ -46,8 +47,8 @@ export default function CtaBannerSection() {
             {[
               "No hidden fees",
               "Same-day response",
-              "Certified counsellors",
-              "5,000+ students helped",
+              "Free expert guidance",
+              "Admission to visa support",
             ].map((t) => (
               <span key={t} className="flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-gold" />

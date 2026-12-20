@@ -2,21 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Building2,
   CheckCircle2,
+  ClipboardCheck,
   FileText,
   GraduationCap,
   Home,
+  Languages,
   MessageCircle,
   Plane,
   Shield,
-  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Our Services — GlobeTrek Consultants",
+  title: "Our Services",
   description:
     "End-to-end study-abroad support: student admissions, visa processing, TRC preparation, airport pickup, free accommodation, and more. Turkey specialists.",
   alternates: { canonical: "/services" },
@@ -33,18 +35,18 @@ const SERVICES = [
     gradient: "from-[#111749] to-[#2B3799]",
     accent:   "text-gtc-blue",
     intro:
-      "We manage the entire university application process for Pakistani students pursuing degrees in Turkey. Whether you are aiming for a Bachelor's, Master's, or PhD at institutions like Boğaziçi University, METU, or Istanbul University, our counsellors handle every step — from shortlisting programs to securing your offer letter.",
+      "We manage the entire university application process for Pakistani students pursuing a Bachelor's, Master's, PhD or Associate degree in Turkey. You tell us what you want to study; we shortlist suitable programs, prepare your application and follow it through to your offer letter.",
     includes: [
-      "University and program shortlisting across all Turkish cities",
-      "Complete application form preparation in Turkish and English",
+      "University and program shortlisting across Turkish cities",
+      "Complete application form preparation",
       "Document translation and notarisation guidance",
-      "Simultaneous applications to 3+ universities for maximum choice",
-      "YÖK (Council of Higher Education) equivalency process support",
-      "Offer letter follow-up, negotiation, and enrollment confirmation",
+      "Applications to several universities at once, so you have choices",
+      "Diploma equivalency process support",
+      "Offer letter follow-up and enrollment confirmation",
     ],
     callout: {
       label: "Key Intake Information",
-      text:  "Most Turkish universities hold September and February intakes. We ensure your application is submitted 8–12 weeks before the deadline to maximise acceptance chances.",
+      text:  "Most Turkish universities hold September and February intakes. We recommend submitting your application well before the deadline to keep your options open.",
     },
     steps: null,
   },
@@ -57,31 +59,79 @@ const SERVICES = [
     gradient: "from-[#0d1240] to-[#0e7490]",
     accent:   "text-teal",
     intro:
-      "Before any application is submitted, our certified counsellors spend time understanding your academic record, English or Turkish proficiency, budget, and career ambitions. We map your profile to the right institution across Istanbul, Ankara, and Izmir — making sure you are not just accepted, but set up to thrive.",
+      "Before any application is submitted, our counsellors take the time to understand your academic record, language level, budget and career goals. We map your profile to the right universities and programs, so you choose with a clear picture of the costs and the road ahead.",
     includes: [
-      "One-on-one profile assessment session (60–90 minutes)",
+      "One-on-one profile assessment session",
       "Program comparison across Turkish state and private universities",
-      "Scholarship eligibility check including YLSY government scholarship",
+      "Scholarship eligibility check",
       "Full tuition fee and cost-of-living breakdown for Turkish cities",
       "English-medium vs. Turkish-medium program guidance",
-      "Academic calendar, credit transfer, and diploma recognition advice",
+      "Academic calendar, credit transfer and diploma recognition advice",
     ],
     callout: {
-      label: "Did You Know?",
-      text:  "Turkey hosts 200+ English-medium degree programs. Our counsellors know which programs have strong post-graduation employment outcomes for Pakistani graduates.",
+      label: "Our Approach",
+      text:  "We start from your profile and goals, then recommend programs that fit — not the other way round.",
+    },
+    steps: null,
+  },
+  {
+    id:       "scholarships",
+    number:   "03",
+    title:    "Scholarship Guidance",
+    tagline:  "Find the funding you may be eligible for",
+    icon:     Award,
+    gradient: "from-[#7c2d12] to-[#c2410c]",
+    accent:   "text-orange-600",
+    intro:
+      "Tuition in Turkey differs widely between universities, and many offer reductions for qualifying students. We check which university discounts, scholarships and government programmes you may be eligible for, explain what each one covers, and help you apply before the deadlines.",
+    includes: [
+      "Review of the tuition discounts and scholarships offered by your shortlisted programs",
+      "Guidance on the Türkiye Scholarships (Türkiye Bursları) government programme and its application window",
+      "Help gathering transcripts, recommendation letters and statements of purpose",
+      "Clear comparison of tuition before and after each discount, including payment options",
+      "Reminders for application deadlines and required documents",
+      "Advice on your next options if a scholarship is not awarded",
+    ],
+    callout: {
+      label: "Good to Know",
+      text:  "Scholarship availability and amounts are set by each university or funding body and can change every year. We confirm the current terms with you before you apply.",
+    },
+    steps: null,
+  },
+  {
+    id:       "test-prep",
+    number:   "04",
+    title:    "Test & Language Preparation",
+    tagline:  "Know which tests you need — and be ready for them",
+    icon:     Languages,
+    gradient: "from-[#134e4a] to-[#0f766e]",
+    accent:   "text-teal",
+    intro:
+      "Entry requirements depend on the university and the language of instruction. English-taught programs usually ask for proof of English proficiency, while Turkish-taught programs may ask for Turkish language proof or a preparatory year. We tell you what your chosen programs require and help you prepare for it.",
+    includes: [
+      "Checklist of the language and entrance requirements for each program on your shortlist",
+      "Guidance on English proficiency options such as IELTS, TOEFL or a university's own English test",
+      "Information on Turkish language preparatory (prep) year options and their cost",
+      "Study planning and practice resources",
+      "Help booking test dates and understanding the result you need",
+      "Advice on whether a prep year is right for you",
+    ],
+    callout: {
+      label: "Check Before You Book",
+      text:  "Requirements vary by university and program. Talk to us before registering for any test so you only sit the one you actually need.",
     },
     steps: null,
   },
   {
     id:       "visa",
-    number:   "03",
+    number:   "05",
     title:    "Visa Processing",
-    tagline:  "98% approval rate — we know exactly what Turkish embassies want",
+    tagline:  "We know exactly what Turkish embassies want to see",
     icon:     FileText,
     gradient: "from-[#14532d] to-[#15803d]",
     accent:   "text-emerald-600",
     intro:
-      "Turkish student visa applications from Pakistan involve multiple steps across the Turkish Embassy in Islamabad and the Turkish Consulate in Karachi. A single missing document or wrong format causes rejection. Our team has processed over 2,000 Turkish student visas and knows every requirement by heart.",
+      "Turkish student visa applications from Pakistan involve multiple steps across the Turkish Embassy in Islamabad and the Turkish Consulate in Karachi. A single missing document or wrong format can cause delays or rejection. Our team prepares every document with care so your application is complete and correct the first time.",
     includes: [
       "Complete student visa document checklist and preparation",
       "Embassy or consulate appointment booking (Islamabad / Karachi)",
@@ -91,8 +141,8 @@ const SERVICES = [
       "Post-arrival guidance on student visa to İkamet (residence permit) conversion",
     ],
     callout: {
-      label: "Our Track Record",
-      text:  "2,000+ Turkish student visas processed. 98% first-time approval rate. We have never had a client refused due to documentation errors.",
+      label: "Our Approach",
+      text:  "Every document is checked against the embassy checklist before submission, and you practise your interview with a counsellor first.",
     },
     steps: [
       { n: "01", label: "Document Collection" },
@@ -102,74 +152,98 @@ const SERVICES = [
     ],
   },
   {
+    id:       "pre-departure",
+    number:   "06",
+    title:    "Pre-Departure Briefing",
+    tagline:  "Arrive in Turkey prepared and confident",
+    icon:     ClipboardCheck,
+    gradient: "from-[#1e3a8a] to-[#3b82f6]",
+    accent:   "text-blue-600",
+    intro:
+      "A short briefing before you fly makes your first weeks in Turkey much easier. We walk you through what to pack, which documents to keep in your hand luggage, how money and phone access work, and what to expect when you land.",
+    includes: [
+      "Checklist of documents to carry: passport, visa, offer letter, payment receipts and copies",
+      "Packing and luggage guidance for Turkey's seasons",
+      "Overview of living costs, banking and sending money",
+      "Mobile phone and internet setup on arrival",
+      "Introduction to student life, transport and safety in your city",
+      "Reminder of your next steps: university registration and residence permit (TRC)",
+    ],
+    callout: {
+      label: "Before You Fly",
+      text:  "Keep digital and paper copies of your passport, visa, offer letter and payment receipts, and send your flight details to your counsellor so we can arrange your pickup.",
+    },
+    steps: null,
+  },
+  {
     id:       "airport",
-    number:   "04",
+    number:   "07",
     title:    "Airport Pickup",
     tagline:  "A familiar face waiting when you land",
     icon:     Plane,
     gradient: "from-[#0f172a] to-[#1d4ed8]",
     accent:   "text-gtc-blue",
     intro:
-      "Arriving in Istanbul alone for the first time — unfamiliar language, unfamiliar city — is one of the most stressful moments for any new student. Our team coordinates your arrival from the moment your flight lands. We meet you at Istanbul Airport (IST), Sabiha Gökçen (SAW), or Ankara Esenboğa (ESB) and take care of everything.",
+      "Arriving in Istanbul alone for the first time — unfamiliar language, unfamiliar city — is one of the most stressful moments for any new student. Our team coordinates your arrival from the moment your flight lands. We meet you at Istanbul Airport (IST) or Sabiha Gökçen (SAW) and take care of the journey to your accommodation.",
     includes: [
-      "Pick-up from Istanbul Atatürk (IST) or Sabiha Gökçen (SAW) airports",
+      "Pick-up from Istanbul Airport (IST) or Sabiha Gökçen (SAW)",
       "Ankara Esenboğa (ESB) airport pickup available on request",
-      "24/7 WhatsApp coordination before and during your journey",
+      "WhatsApp coordination before and during your journey",
       "Help with Turkish SIM card registration on arrival",
       "Transfer directly to your dormitory or partner accommodation",
-      "Emergency contact number active throughout your first 48 hours",
+      "Emergency contact number for your first days in Turkey",
     ],
     callout: {
       label: "No Language Barrier",
-      text:  "Our staff are fluent in Urdu and English. You will see a GlobeTrek sign with your name at arrivals — no confusion, no stress.",
+      text:  "Our staff speak Urdu and English. You will be met at arrivals by someone who knows your name and your plan — no confusion, no stress.",
     },
     steps: null,
   },
   {
     id:       "accommodation",
-    number:   "05",
+    number:   "08",
     title:    "2 Days Free Accommodation",
     tagline:  "Your first two nights in Turkey are on us",
     icon:     Home,
     gradient: "from-[#78350f] to-[#b45309]",
     accent:   "text-gold",
     intro:
-      "Finding permanent student housing in a new country before you arrive is nearly impossible. We bridge that gap by covering your first two nights in a verified student residence or partner hostel near your university campus in Istanbul, Ankara, or Izmir. You land, settle in, and start your search from a safe base — not a panic.",
+      "Finding permanent student housing in a new country before you arrive is difficult. We bridge that gap by arranging your first two nights in a student residence or partner hostel near your university. You land, settle in, and start your housing search from a safe base — not a hotel you have to pay for.",
     includes: [
-      "2 nights in a verified student hostel or partner residence",
-      "Proximity to your enrolled university campus guaranteed",
-      "Wi-Fi, hot water, and essential amenities included",
+      "2 nights in a student hostel or partner residence",
+      "Located close to your university campus where possible",
+      "Wi-Fi, hot water and essential amenities",
       "Breakfast included at select properties",
       "GlobeTrek staff available for local area orientation",
       "Guidance on dormitory applications and long-term student housing",
     ],
     callout: {
       label: "How to Claim",
-      text:  "This benefit is available to all students who enroll through GlobeTrek. Confirm your accommodation request at least 2 weeks before your travel date.",
+      text:  "This benefit is available to students who enroll through GlobeTrek. Confirm your accommodation request with your counsellor before your travel date.",
     },
     steps: null,
   },
   {
     id:       "trc",
-    number:   "06",
+    number:   "09",
     title:    "TRC Preparation",
     tagline:  "Get your İkamet İzni right — first time, on time",
     icon:     Shield,
     gradient: "from-[#4c1d95] to-[#6d28d9]",
     accent:   "text-purple-600",
     intro:
-      "Every international student in Turkey is legally required to register for an İkamet İzni (Temporary Residence Card / TRC) within 30 days of arrival. Missing this deadline results in fines and potential visa complications. The process involves online applications, mandatory health insurance, address registration, and a physical appointment at the Provincial Directorate of Migration Management.",
+      "International students in Turkey need a residence permit (İkamet İzni, also called the Temporary Residence Card or TRC) to live and study there legally. The process involves an online application, document preparation and an appointment at the migration directorate. We guide you through each step so nothing is missed.",
     includes: [
       "E-ikamet online application form completion and submission",
       "Full document preparation: passport, enrollment letter, address proof",
-      "Mandatory health insurance procurement guidance (Genel Sağlık Sigortası)",
+      "Health insurance guidance (Genel Sağlık Sigortası)",
       "Appointment scheduling at the İl Göç İdaresi Müdürlüğü",
       "Muhtarlık (neighbourhood authority) address registration support",
       "TRC renewal reminders and follow-up before expiry",
     ],
     callout: {
-      label: "Legal Requirement",
-      text:  "İkamet İzni must be applied for within 30 days of first entry. Late applications attract a fine of 500–5,000 TRY. We start your process within 48 hours of your arrival.",
+      label: "Start Early",
+      text:  "Begin your residence-permit process as soon as you arrive. We prepare your documents and stay with you through every stage until your card is issued.",
     },
     steps: [
       { n: "01", label: "Online Application" },
@@ -181,55 +255,27 @@ const SERVICES = [
   },
   {
     id:       "guidance",
-    number:   "07",
+    number:   "10",
     title:    "University Guidance",
     tagline:  "Support that doesn't stop at enrollment",
     icon:     Building2,
     gradient: "from-[#0c4a6e] to-[#0284c7]",
     accent:   "text-sky-600",
     intro:
-      "Many consultancies disappear once your visa is approved. We stay engaged throughout your studies. Our Turkey graduates and current-student network means you have seniors and GlobeTrek staff guiding you through registration, academic life, cultural adjustment, and career planning — right through to graduation.",
+      "Many consultancies disappear once your visa is approved. We stay engaged throughout your studies. Our team and current students guide you through registration, academic life and settling into a new culture, so you can focus on your degree.",
     includes: [
       "University campus orientation and administration introduction",
       "Course registration and credit selection assistance",
-      "Student union, society, and sports club introductions",
-      "Academic calendar, exam structure, and grading system briefing",
-      "Library, campus portal, and digital resource orientation",
+      "Student union, society and sports club introductions",
+      "Academic calendar, exam structure and grading system briefing",
+      "Library, campus portal and digital resource orientation",
       "Dedicated GlobeTrek Turkey WhatsApp community group",
     ],
     callout: {
-      label: "Alumni Network",
-      text:  "Our Turkey alumni community spans 800+ graduates across Istanbul, Ankara, and Izmir. New students are connected to senior students from their city and university before they arrive.",
+      label: "Settling In",
+      text:  "We connect you with fellow students and our team, so you are never working out a new city and a new university on your own.",
     },
     steps: null,
-  },
-] as const;
-
-/* ── Video showcase data ──────────────────────────────────────── */
-const VIDEOS = [
-  {
-    id:          "v1",
-    title:       "Campus Life at Istanbul University",
-    description: "A day in the life of a Pakistani student navigating lectures, campus culture, and city life in Istanbul.",
-    category:    "Student Life",
-    duration:    "4:12",
-    gradient:    "from-[#111749] via-[#1a2a6e] to-[#2B3799]",
-  },
-  {
-    id:          "v2",
-    title:       "From Lahore to Istanbul — A Real Story",
-    description: "GlobeTrek student Usman shares his journey from applying to graduating at METU — in his own words.",
-    category:    "Student Story",
-    duration:    "6:38",
-    gradient:    "from-[#14532d] via-[#166534] to-[#15803d]",
-  },
-  {
-    id:          "v3",
-    title:       "Getting Your TRC — Step by Step",
-    description: "Our counsellor walks through the İkamet İzni process so you know exactly what to expect on appointment day.",
-    category:    "How-To Guide",
-    duration:    "5:55",
-    gradient:    "from-[#4c1d95] via-[#5b21b6] to-[#6d28d9]",
   },
 ] as const;
 
@@ -334,9 +380,8 @@ export default function ServicesPage() {
           <div className="flex flex-wrap gap-8">
             {[
               { value: "7",      label: "Core Services"     },
-              { value: "5,000+", label: "Students Placed"   },
-              { value: "98%",    label: "Visa Approval Rate"},
-              { value: "10+",    label: "Years in Turkey"   },
+              { value: "Free",   label: "First Consultation" },
+              { value: "24 hrs", label: "Response Time"     },
             ].map((s) => (
               <div key={s.label}>
                 <p className="text-2xl font-bold text-white font-display">{s.value}</p>
@@ -353,7 +398,7 @@ export default function ServicesPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-navy/30 mb-5 text-center">
             End-to-End Study Abroad Support
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {SERVICES.map((s) => {
               const Icon = s.icon;
               return (
@@ -464,122 +509,6 @@ export default function ServicesPage() {
         })}
       </div>
 
-      {/* ── Video Showcase ──────────────────────────────────────── */}
-      <section className="bg-[#080f30] py-20 lg:py-28 relative overflow-hidden">
-        {/* Background orbs */}
-        <div
-          aria-hidden
-          className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-gtc-blue opacity-15 blur-[120px] pointer-events-none"
-        />
-        <div
-          aria-hidden
-          className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-teal opacity-10 blur-[100px] pointer-events-none"
-        />
-
-        <div className="container-gtc relative z-10">
-
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs font-bold uppercase tracking-widest text-gold/80 mb-3">
-              Student Stories
-            </p>
-            <h2
-              className="font-display font-bold text-white mb-4 leading-tight"
-              style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}
-            >
-              Life in Turkey — Through Our Students&apos; Eyes
-            </h2>
-            <p className="text-white/50 text-[15px] leading-relaxed">
-              Real stories from GlobeTrek students currently studying in Istanbul, Ankara,
-              and Izmir. New videos added as our community grows.
-            </p>
-          </div>
-
-          {/* Video grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {VIDEOS.map((v) => (
-              <div
-                key={v.id}
-                className="group rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/[0.07] transition-all duration-300"
-              >
-                {/*
-                 * VIDEO PLACEHOLDER
-                 * ─────────────────
-                 * To add a real video, replace this <div> with:
-                 *   <video controls poster="/thumbnails/v1.jpg" className="w-full aspect-video object-cover">
-                 *     <source src="/videos/v1.mp4" type="video/mp4" />
-                 *   </video>
-                 *
-                 * Or for a YouTube/Vimeo embed, replace with an <iframe>.
-                 * The card shell (rounded-2xl, border, info strip below) stays unchanged.
-                 */}
-                <div
-                  className={cn(
-                    "relative aspect-video bg-gradient-to-br flex items-center justify-center overflow-hidden",
-                    v.gradient,
-                  )}
-                >
-                  {/* Grid texture */}
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 opacity-[0.06]"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-                      backgroundSize: "32px 32px",
-                    }}
-                  />
-
-                  {/* Category badge */}
-                  <span className="absolute top-3 left-3 bg-gold/90 text-white text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full z-10">
-                    {v.category}
-                  </span>
-
-                  {/* Duration badge */}
-                  <span className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-1 rounded-md z-10">
-                    {v.duration}
-                  </span>
-
-                  {/* Play button + label */}
-                  <div className="relative z-10 flex flex-col items-center gap-3">
-                    <div className="w-16 h-16 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-white/25 group-hover:scale-105 transition-all duration-300 shadow-lg">
-                      {/* Play triangle */}
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="w-7 h-7 fill-white ml-1"
-                        aria-hidden
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest bg-black/30 text-white/70 px-3 py-1 rounded-full border border-white/15 backdrop-blur-sm">
-                      Coming Soon
-                    </span>
-                  </div>
-                </div>
-
-                {/* Video info */}
-                <div className="p-4 lg:p-5">
-                  <h3 className="font-bold text-white text-sm leading-snug mb-2">
-                    {v.title}
-                  </h3>
-                  <p className="text-white/45 text-xs leading-relaxed">
-                    {v.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Social follow note */}
-          <p className="mt-10 text-center text-white/30 text-sm">
-            More student stories coming soon — follow us on{" "}
-            <span className="text-white/50 font-semibold">@GlobeTrekConsultants</span>{" "}
-            on Instagram and YouTube.
-          </p>
-        </div>
-      </section>
-
       {/* ── Bottom CTA ────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-navy-gradient py-20">
         <div
@@ -633,7 +562,7 @@ export default function ServicesPage() {
                 "No hidden fees",
                 "Same-day response",
                 "Turkey specialists",
-                "5,000+ students helped",
+                "Admission to visa support",
               ].map((t) => (
                 <span key={t} className="flex items-center gap-1.5">
                   <span className="w-1 h-1 rounded-full bg-gold" />

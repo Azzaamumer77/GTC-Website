@@ -115,12 +115,21 @@ function applyFilters(
 
 /* ── University card ────────────────────────────────────────────── */
 function UniversityCard({ u, showFlag }: { u: UniversityProfile; showFlag?: boolean }) {
+  const programsHref = `/programs?university=${encodeURIComponent(u.name)}`;
   return (
-    <div className="bg-white border border-border rounded-2xl p-6 hover:shadow-md hover:border-navy/20 transition-all flex flex-col">
+    <div className="relative bg-white border border-border rounded-2xl p-6 hover:shadow-md hover:border-navy/20 transition-all flex flex-col">
       <div className="flex items-start gap-4 mb-4">
         <UniversityLogo id={u.id} initials={u.initials} color={u.color} logoUrl={u.logoUrl} website={u.website} />
         <div className="min-w-0">
-          <h3 className="font-bold text-navy text-sm leading-snug mb-1">{u.name}</h3>
+          <h3 className="font-bold text-navy text-sm leading-snug mb-1">
+            {/* Stretched link: makes the whole card (logo, name, empty space) clickable */}
+            <Link
+              href={programsHref}
+              className="hover:text-gtc-blue transition-colors after:absolute after:inset-0 after:rounded-2xl"
+            >
+              {u.name}
+            </Link>
+          </h3>
           <p className="text-xs text-navy/45 flex items-center gap-1 flex-wrap">
             <MapPin size={11} className="flex-shrink-0" />
             {u.city}
@@ -165,7 +174,7 @@ function UniversityCard({ u, showFlag }: { u: UniversityProfile; showFlag?: bool
           <Link
             key={p.id}
             href={`/programs/${p.slug}`}
-            className="flex items-center gap-1.5 text-xs text-navy/60 hover:text-gtc-blue transition-colors leading-snug"
+            className="relative z-10 flex items-center gap-1.5 text-xs text-navy/60 hover:text-gtc-blue transition-colors leading-snug"
           >
             <GraduationCap size={11} className="flex-shrink-0 text-navy/30" />
             {p.name}
@@ -177,8 +186,8 @@ function UniversityCard({ u, showFlag }: { u: UniversityProfile; showFlag?: bool
       </div>
 
       <Link
-        href={`/programs?university=${encodeURIComponent(u.name)}`}
-        className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-border text-sm font-semibold text-navy hover:bg-surface hover:border-navy/20 transition-all mt-auto"
+        href={programsHref}
+        className="relative z-10 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-border text-sm font-semibold text-navy hover:bg-surface hover:border-navy/20 transition-all mt-auto"
       >
         View All Programs <ArrowRight size={13} />
       </Link>
@@ -246,7 +255,7 @@ export default function UniversitySearch({ programs: initialPrograms }: { progra
             {allProfiles.length}+ Partner Universities
           </h1>
           <p className="text-white/50 text-[15px] max-w-xl mb-8 leading-relaxed">
-            We work with top-ranked institutions across 5 destinations.
+            We work with partner universities across Turkey.
             Search by name, city, program, or degree — find your perfect fit.
           </p>
 
@@ -254,8 +263,6 @@ export default function UniversitySearch({ programs: initialPrograms }: { progra
             {[
               { label: "Partner Universities", value: allProfiles.length },
               { label: "Programs Available",   value: `${(initialPrograms ?? STATIC_PROGRAMS).length}+` },
-              { label: "Countries",            value: 5 },
-              { label: "Students Placed",      value: "5,000+" },
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <p className="text-2xl font-bold text-white font-display">{s.value}</p>
@@ -466,7 +473,7 @@ export default function UniversitySearch({ programs: initialPrograms }: { progra
             Let a counsellor match you to the right university
           </h2>
           <p className="text-navy/55 text-sm max-w-md mx-auto mb-8">
-            Our expert advisors have helped 5,000+ students find and apply to the perfect programme.
+            Our expert advisors help you find and apply to the right programme.
             Free, no-obligation consultation.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

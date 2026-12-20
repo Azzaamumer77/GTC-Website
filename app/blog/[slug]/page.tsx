@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await fetchBlog(slug);
   if (!post) return {};
   return {
-    title: post.seoTitle ?? `${post.title} — GlobeTrek Consultants`,
+    title: post.seoTitle ?? `${post.title}`,
     description: post.seoDescription ?? post.excerpt ?? undefined,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {

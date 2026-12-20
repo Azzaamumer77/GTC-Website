@@ -16,12 +16,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   if (params.q) parts.push(`"${params.q}"`);
 
   const title = parts.length
-    ? `${parts.join(" ")} Programs — GlobeTrek Consultants`
-    : "Browse Study Abroad Programs — GlobeTrek Consultants";
+    ? `${parts.join(" ")} Programs`
+    : "Browse Study Abroad Programs";
 
   const description = parts.length
     ? `Find ${parts.join(" ")} programs. Compare universities, fees, intakes, and scholarships. Free expert guidance from GlobeTrek Consultants.`
-    : "Discover 60+ study abroad programs across Turkey, UK, Malaysia, Canada and Europe. Filter by degree, fee, duration, intake and more. Free consultation available.";
+    : "Discover 1,000+ study programs at universities in Turkey. Filter by degree, fee, duration, intake and more. Free consultation available.";
 
   return {
     title,
