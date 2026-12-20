@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const u = await fetchUniversity(slug);
   if (!u) return {};
   return {
-    title: `${u.name} — GlobeTrek Consultants`,
+    title: `${u.name}`,
     description: u.description ?? `Explore ${u.programsCount} programs at ${u.name} in ${u.city}, ${u.country}. Apply via GlobeTrek Consultants.`,
     alternates: { canonical: `/universities/${slug}` },
   };

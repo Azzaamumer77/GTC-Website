@@ -167,7 +167,7 @@ export default function InquiryForm({ variant, initial, onSuccess, autoFocusFirs
             autoComplete="tel"
             value={form.phone}
             onChange={e => patch("phone", e.target.value)}
-            placeholder="+92 300 123 4567"
+            placeholder="+92 3XX XXXXXXX"
             className={cls(!!errors.phone)}
           />
         </Field>

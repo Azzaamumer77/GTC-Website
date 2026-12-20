@@ -2,23 +2,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { Lock, Mail, MapPin, Phone } from "lucide-react";
 import NewsletterForm from "./NewsletterForm";
+import { ADDRESS, EMAIL, PHONE_DISPLAY, TEL_HREF } from "@/lib/site";
 
 const COMPANY_LINKS = [
   { label: "About GlobeTrek",    href: "/about" },
   { label: "Our Team",           href: "/about#team" },
   { label: "Why Choose Us",      href: "/about#why-us" },
-  { label: "Testimonials",       href: "/testimonials" },
+  { label: "For Students",       href: "/students" },
   { label: "Blog & Resources",   href: "/blog" },
   { label: "Careers",            href: "/careers" },
+  { label: "Privacy Policy",     href: "/privacy-policy" },
 ];
 
+/* Each link jumps to its section on the /services page (ids defined there). */
 const SERVICE_LINKS = [
-  { label: "University Admissions",  href: "/services/admissions" },
-  { label: "Visa Assistance",        href: "/services/visa" },
-  { label: "Scholarship Guidance",   href: "/services/scholarships" },
-  { label: "Test Preparation",       href: "/services/test-prep" },
-  { label: "Pre-Departure Briefing", href: "/services/pre-departure" },
-  { label: "Airport Pickup",         href: "/services/airport" },
+  { label: "University Admissions",  href: "/services#admissions" },
+  { label: "Visa Processing",        href: "/services#visa" },
+  { label: "Scholarship Guidance",   href: "/services#scholarships" },
+  { label: "Test Preparation",       href: "/services#test-prep" },
+  { label: "Pre-Departure Briefing", href: "/services#pre-departure" },
+  { label: "Airport Pickup",         href: "/services#airport" },
 ];
 
 const DESTINATION_LINKS = [
@@ -109,16 +112,16 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-white/50">
               <li className="flex items-start gap-2">
                 <MapPin size={14} className="text-gold mt-0.5 flex-shrink-0" />
-                Office 12, Plaza 27, Gulberg III, Lahore
+                {ADDRESS}
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={14} className="text-gold flex-shrink-0" />
-                <a href="tel:+923001234567" className="hover:text-gold transition-colors">+92 300 123 4567</a>
+                <a href={TEL_HREF} className="hover:text-gold transition-colors">{PHONE_DISPLAY}</a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail size={14} className="text-gold flex-shrink-0" />
-                <a href="mailto:info@globetrekconsultants.com" className="hover:text-gold transition-colors">
-                  info@globetrekconsultants.com
+                <a href={`mailto:${EMAIL}`} className="hover:text-gold transition-colors">
+                  {EMAIL}
                 </a>
               </li>
             </ul>

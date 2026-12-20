@@ -221,7 +221,7 @@ export default function ProgramsSearch() {
             Find Your Perfect Program
           </h1>
           <p className="text-white/50 text-[15px] max-w-lg mb-8 leading-relaxed">
-            Browse {mounted ? programs.length : "60"}+ programs across 5 destinations. Filter, compare, and apply — all in one place.
+            Browse {mounted ? programs.length.toLocaleString("en-US") : "1,000"}+ programs at universities in Turkey. Filter, compare, and apply — all in one place.
           </p>
 
           {/* Search bar */}

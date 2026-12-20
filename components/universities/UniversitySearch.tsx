@@ -255,7 +255,7 @@ export default function UniversitySearch({ programs: initialPrograms }: { progra
             {allProfiles.length}+ Partner Universities
           </h1>
           <p className="text-white/50 text-[15px] max-w-xl mb-8 leading-relaxed">
-            We work with top-ranked institutions across 5 destinations.
+            We work with partner universities across Turkey.
             Search by name, city, program, or degree — find your perfect fit.
           </p>
 
@@ -263,8 +263,6 @@ export default function UniversitySearch({ programs: initialPrograms }: { progra
             {[
               { label: "Partner Universities", value: allProfiles.length },
               { label: "Programs Available",   value: `${(initialPrograms ?? STATIC_PROGRAMS).length}+` },
-              { label: "Countries",            value: 5 },
-              { label: "Students Placed",      value: "5,000+" },
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <p className="text-2xl font-bold text-white font-display">{s.value}</p>
@@ -475,7 +473,7 @@ export default function UniversitySearch({ programs: initialPrograms }: { progra
             Let a counsellor match you to the right university
           </h2>
           <p className="text-navy/55 text-sm max-w-md mx-auto mb-8">
-            Our expert advisors have helped 5,000+ students find and apply to the perfect programme.
+            Our expert advisors help you find and apply to the right programme.
             Free, no-obligation consultation.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { waLink } from "@/lib/site";
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Lock, Phone, X } from "lucide-react";
@@ -43,7 +44,7 @@ export default function MobileNav({ open, onClose, destinations, navLinks, curre
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm xl:hidden"
           />
 
           {/* Drawer */}
@@ -52,7 +53,7 @@ export default function MobileNav({ open, onClose, destinations, navLinks, curre
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 260 }}
-            className="fixed top-0 right-0 bottom-0 z-[70] w-[min(360px,100vw)] bg-white shadow-2xl flex flex-col lg:hidden"
+            className="fixed top-0 right-0 bottom-0 z-[70] w-[min(360px,100vw)] bg-white shadow-2xl flex flex-col xl:hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
@@ -136,7 +137,7 @@ export default function MobileNav({ open, onClose, destinations, navLinks, curre
             {/* Bottom CTAs */}
             <div className="border-t border-border p-4 space-y-3">
               <a
-                href="https://wa.me/923001234567"
+                href={waLink()}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-navy/20 text-sm font-medium text-navy hover:bg-surface"

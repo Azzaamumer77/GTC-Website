@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Careers — GlobeTrek Consultants",
+  title: "Careers",
   description:
     "Join the GlobeTrek Consultants team. We're hiring study-abroad counsellors, visa officers, marketing executives, and more. Work with a purpose-driven team in Lahore.",
   alternates: { canonical: "/careers" },
@@ -51,7 +51,6 @@ const BENEFITS = [
   { icon: Shield,     label: "Health Insurance",           desc: "Full outpatient and inpatient coverage for you and your family."       },
   { icon: TrendingUp, label: "Annual Bonus",               desc: "Performance-linked bonus paid at year-end based on team results."      },
   { icon: Plane,      label: "Travel Opportunities",       desc: "University familiarisation trips to Turkey, Malaysia, and the UK."     },
-  { icon: BookOpen,   label: "Training & Certifications",  desc: "Sponsored ICEF, QISAN, and British Council certification programmes."  },
   { icon: Clock,      label: "Flexible Hours",             desc: "Core hours with flexibility — we trust you to manage your workload."   },
   { icon: Users,      label: "Team Events & Retreats",     desc: "Quarterly team events, annual retreat, and celebration dinners."       },
   { icon: Briefcase,  label: "Career Progression",         desc: "Clear promotion pathways from associate to senior to manager level."   },
@@ -66,7 +65,7 @@ const POSITIONS = [
     dept:       "Counselling",
     level:      "Mid-level",
     description:
-      "Work directly with students and families to assess academic profiles, recommend universities, and manage end-to-end application processes for Turkey, UK, Malaysia, and Canada.",
+      "Work directly with students and families to assess academic profiles, recommend universities, and manage end-to-end application processes for universities in Turkey.",
     requirements: [
       "2+ years experience in student counselling or education consultancy",
       "Knowledge of international university admissions and visa requirements",
@@ -81,7 +80,7 @@ const POSITIONS = [
     dept:       "Visa & Compliance",
     level:      "Junior / Mid",
     description:
-      "Prepare, review, and submit student visa documentation for Turkish, UK, Malaysian, and Canadian embassies. Monitor applications, respond to embassy queries, and maintain a 98%+ approval rate.",
+      "Prepare, review, and submit student visa documentation for the Turkish embassy and consulates. Monitor applications, respond to embassy queries, and keep every file accurate and complete.",
     requirements: [
       "Experience with student or skilled worker visa documentation",
       "Meticulous attention to detail — zero tolerance for document errors",
@@ -96,7 +95,7 @@ const POSITIONS = [
     dept:       "Partnerships",
     level:      "Senior",
     description:
-      "Manage and expand GlobeTrek's network of partner universities across Turkey, UK, Malaysia, Canada, and Europe. Negotiate MOU terms, represent GlobeTrek at international education fairs, and onboard new university partners.",
+      "Manage and expand GlobeTrek's network of partner universities across Turkey. Negotiate MOU terms, represent GlobeTrek at international education fairs, and onboard new university partners.",
     requirements: [
       "3+ years in international education partnerships or business development",
       "Existing relationships with universities in Turkey or the UK preferred",
@@ -184,12 +183,10 @@ export default function CareersPage() {
 
         {/* Stats */}
         <div className="container-gtc mt-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
             {[
-              { value: "30+",    label: "Team Members"         },
-              { value: "10+ yrs", label: "In Business"         },
               { value: "Lahore", label: "Headquarters"         },
-              { value: "6",      label: "Open Positions"       },
+              { value: String(POSITIONS.filter((p) => p.open).length), label: "Open Positions" },
             ].map(s => (
               <div key={s.label} className="text-center">
                 <p className="text-2xl lg:text-3xl font-bold text-white font-display">{s.value}</p>

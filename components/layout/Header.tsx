@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import MobileNav        from "./MobileNav";
 import ConsultationModal from "./ConsultationModal";
 import SearchModal       from "./SearchModal";
+import { PHONE_DISPLAY, TEL_HREF, waLink } from "@/lib/site";
 
 /* ── Data ────────────────────────────────────────────────────────── */
 const DESTINATIONS = [
@@ -116,14 +117,14 @@ export default function Header() {
               <div className="bg-navy">
                 <div className="container-gtc flex items-center justify-between py-1.5">
                   <p className="text-xs text-white/60 hidden sm:block">
-                    Trusted by <strong className="text-white/90">5,000+</strong> students worldwide
+                    Turkey study-abroad specialists · <strong className="text-white/90">Free consultation</strong>
                   </p>
                   <div className="flex items-center gap-5 text-xs text-white/60 ml-auto">
                     <a
-                      href="tel:+923001234567"
+                      href={TEL_HREF}
                       className="flex items-center gap-1.5 hover:text-white transition-colors"
                     >
-                      <Phone size={11} /> +92 300 123 4567
+                      <Phone size={11} /> {PHONE_DISPLAY}
                     </a>
                     <button
                       onClick={() => setConsultOpen(true)}
@@ -183,7 +184,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop navigation */}
-            <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+            <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main navigation">
 
               {/* Destinations mega menu trigger */}
               <button
@@ -191,7 +192,7 @@ export default function Header() {
                 aria-expanded={megaOpen}
                 aria-haspopup="true"
                 className={cn(
-                  "flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors relative",
+                  "flex items-center gap-1 px-2.5 2xl:px-3.5 py-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors relative",
                   isTransparent
                     ? "text-white/85 hover:text-white hover:bg-white/10"
                     : destActive
@@ -219,7 +220,7 @@ export default function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors",
+                      "relative px-2.5 2xl:px-3.5 py-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors",
                       isTransparent
                         ? "text-white/85 hover:text-white hover:bg-white/10"
                         : active
@@ -239,7 +240,7 @@ export default function Header() {
             </nav>
 
             {/* Desktop CTA cluster */}
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden xl:flex items-center gap-2">
 
               {/* Search icon */}
               <button
@@ -260,7 +261,7 @@ export default function Header() {
               <a
                 href={process.env.NEXT_PUBLIC_CRM_URL || "/admin"}
                 className={cn(
-                  "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors",
+                  "hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors",
                   isTransparent
                     ? "border-white/20 text-white/60 hover:text-white hover:bg-white/10"
                     : "border-border text-navy/45 hover:text-navy hover:bg-surface",
@@ -273,11 +274,11 @@ export default function Header() {
 
               {/* WhatsApp (xl only) */}
               <a
-                href="https://wa.me/923001234567"
+                href={waLink()}
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  "hidden xl:flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors",
+                  "hidden 2xl:flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors",
                   isTransparent
                     ? "border-white/25 text-white/85 hover:text-white hover:bg-white/10"
                     : "border-border text-navy/70 hover:text-navy hover:bg-surface",
@@ -293,7 +294,7 @@ export default function Header() {
               <button
                 onClick={() => setConsultOpen(true)}
                 className={cn(
-                  "px-5 py-2 rounded-lg text-sm font-semibold transition-all",
+                  "px-5 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex-shrink-0",
                   isTransparent
                     ? "bg-gold hover:bg-gold-light text-white shadow-lg"
                     : "bg-navy hover:bg-navy-dark text-white shadow-sm",
@@ -308,7 +309,7 @@ export default function Header() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               className={cn(
-                "lg:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-colors",
+                "xl:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-colors",
                 isTransparent
                   ? "text-white hover:bg-white/10"
                   : "text-navy hover:bg-surface",

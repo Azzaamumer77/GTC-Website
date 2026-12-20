@@ -35,7 +35,7 @@ export default function HeroSection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center container-gtc pt-[104px] pb-10 lg:pt-[120px]">
+      <div className="relative z-20 flex-1 flex flex-col justify-center container-gtc pt-[104px] pb-10 lg:pt-[120px]">
         <div className="max-w-[900px] mx-auto text-center">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold uppercase tracking-widest mb-5">
             <span className="text-base leading-none">🇹🇷</span> Study in Turkey

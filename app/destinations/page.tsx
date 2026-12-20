@@ -4,7 +4,7 @@ import { ArrowRight, GraduationCap } from "lucide-react";
 import { DESTINATIONS } from "@/lib/destinations-data";
 
 export const metadata: Metadata = {
-  title:       "Study Abroad Destinations — GlobeTrek Consultants",
+  title:       "Study Abroad Destinations",
   description:
     "Explore study-abroad destinations with GlobeTrek Consultants — Turkey, the UK, Malaysia, Canada and Europe. Compare partner universities, tuition costs, scholarships and admission guidance for Pakistani students.",
   alternates:  { canonical: "/destinations" },

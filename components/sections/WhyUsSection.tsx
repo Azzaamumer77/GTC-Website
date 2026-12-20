@@ -6,18 +6,22 @@ import {
   HeartHandshake,
   Plane,
 } from "lucide-react";
+import { PROGRAMS } from "@/lib/programs-data";
+
+/* Real partner universities, taken from the program catalogue */
+const PARTNER_NAMES = [...new Set(PROGRAMS.map((p) => p.universityName))].sort();
 
 const PILLARS = [
   {
     icon: BadgeCheck,
-    title: "Certified Counsellors",
-    body: "Every consultant on our team holds recognised education advisory qualifications and undergoes annual training.",
+    title: "Dedicated Counsellors",
+    body: "A dedicated counsellor guides you personally through every step, from choosing a program to arriving in Turkey.",
     color: "text-gtc-blue bg-gtc-blue/10",
   },
   {
     icon: Award,
-    title: "98% Visa Success Rate",
-    body: "Our meticulous documentation and pre-interview coaching means almost every student we sponsor gets their visa.",
+    title: "Careful Visa Preparation",
+    body: "Meticulous documentation checks and pre-interview coaching, so your visa application is complete and well prepared.",
     color: "text-gold bg-gold/10",
   },
   {
@@ -57,12 +61,12 @@ export default function WhyUsSection() {
             Why GlobeTrek?
           </p>
           <h2 className="text-3xl lg:text-4xl font-bold text-navy font-display mb-4">
-            Pakistan&apos;s Most Trusted Study-Abroad Partner
+            Your Partner for Studying in Turkey
           </h2>
           <p className="text-navy/55 text-base leading-relaxed">
-            Over 10 years and 5,000+ enrolled students — we have the track record,
-            the partnerships, and the passion to make your international education
-            dream a reality.
+            Direct partnerships with Turkish universities, a searchable catalogue of
+            over a thousand programs, and one team guiding you from application to
+            arrival.
           </p>
         </div>
 
@@ -88,19 +92,17 @@ export default function WhyUsSection() {
         {/* Trust logos row */}
         <div className="mt-14 pt-10 border-t border-border">
           <p className="text-center text-xs font-semibold uppercase tracking-widest text-navy/30 mb-7">
-            Recognised & Affiliated With
+            Partner Universities in Turkey
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 opacity-40">
-            {["HEC Pakistan", "British Council", "Education Malaysia", "IRCC Canada", "EAC Turkey"].map(
-              (org) => (
-                <span
-                  key={org}
-                  className="text-sm font-bold text-navy tracking-wide border border-navy/20 px-4 py-2 rounded-lg"
-                >
-                  {org}
-                </span>
-              )
-            )}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {PARTNER_NAMES.map((name) => (
+              <span
+                key={name}
+                className="text-xs font-semibold text-navy/60 tracking-wide border border-navy/15 px-3.5 py-1.5 rounded-lg"
+              >
+                {name}
+              </span>
+            ))}
           </div>
         </div>
       </div>

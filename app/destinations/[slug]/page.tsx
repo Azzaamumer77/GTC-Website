@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getDestination(slug);
   if (!d) return {};
   return {
-    title:       `Study in ${d.name} — GlobeTrek Consultants`,
+    title:       `Study in ${d.name}`,
     description: d.metaDescription,
     alternates:  { canonical: `/destinations/${d.slug}` },
   };
