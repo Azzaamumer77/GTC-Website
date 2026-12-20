@@ -193,6 +193,7 @@ export default function ProgramCard({
         <button
           onClick={() => onCompare(p)}
           disabled={!canAddCompare && !isCompared}
+          title={!canAddCompare && !isCompared ? "You can compare up to 3 programs — remove one first" : undefined}
           className={cn(
             "flex items-center gap-1.5 text-xs font-medium transition-all px-3 py-1.5 rounded-lg border",
             isCompared

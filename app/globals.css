@@ -79,3 +79,6 @@ a, button {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #2B3799; border-radius: 9999px; }
+
+/* Wider content area for card-heavy pages (e.g. /programs) so large screens fit 4 cards per row */
+@media (min-width: 1536px) { .container-gtc.container-gtc-wide { max-width: 1680px; } }

@@ -78,7 +78,8 @@ export const DEFAULT_FILTERS: ActiveFilters = {
   view:          "grid",
 };
 
-export const PAGE_SIZE = 12;
+/** Programs shown per "Load more" step. */
+export const PAGE_SIZE = 18;
 
 export type BlogCategory = {
   id: string;

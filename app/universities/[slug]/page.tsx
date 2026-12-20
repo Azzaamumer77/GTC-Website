@@ -165,7 +165,7 @@ export default async function UniversityDetailPage({ params }: Props) {
                 Get a free consultation to apply to {u.name} through GlobeTrek Consultants.
               </p>
               <Link
-                href="/apply"
+                href={`/apply?university=${encodeURIComponent(u.name)}`}
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-gold hover:bg-gold-light text-white font-bold text-sm transition-all"
               >
                 Book Free Consultation <ArrowRight size={14} />

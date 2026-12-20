@@ -164,13 +164,13 @@ export default async function ProgramDetailPage({ params }: Props) {
               </div>
 
               <Link
-                href="/apply"
+                href={`/apply?program=${encodeURIComponent(p.slug)}`}
                 className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-md"
               >
                 Apply Now <ArrowRight size={15} />
               </Link>
               <Link
-                href="/apply"
+                href={`/apply?program=${encodeURIComponent(p.slug)}`}
                 className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-navy/15 text-navy font-semibold text-sm hover:bg-surface transition-colors mt-2"
               >
                 Free Consultation

@@ -10,7 +10,6 @@ import {
   exportCSV,
   filterPrograms,
   filtersToParams,
-  paginate,
   paramsToFilters,
   shareSearch,
   sortPrograms,
@@ -20,7 +19,7 @@ import ProgramSortBar       from "./ProgramSortBar";
 import ProgramCard          from "./ProgramCard";
 import ProgramCompareDrawer from "./ProgramCompareDrawer";
 import ProgramSavedDrawer   from "./ProgramSavedDrawer";
-import ProgramPagination    from "./ProgramPagination";
+import ProgramLoadMore      from "./ProgramLoadMore";
 import { cn } from "@/lib/utils";
 
 /* ── Skeleton card ──────────────────────────────────────────────── */
@@ -136,8 +135,9 @@ export default function ProgramsSearch() {
     return sortPrograms(f, filters.sort);
   }, [programs, filters]);
 
+  /* "Load more": `page` = number of 18-card batches revealed so far */
   const pageItems = useMemo(
-    () => paginate(allFiltered, filters.page, PAGE_SIZE),
+    () => allFiltered.slice(0, Math.max(1, filters.page) * PAGE_SIZE),
     [allFiltered, filters.page],
   );
 
@@ -353,7 +353,7 @@ export default function ProgramsSearch() {
       </div>
 
       {/* ── Main content ────────────────────────────────────────── */}
-      <div className="container-gtc py-8">
+      <div className="container-gtc container-gtc-wide py-8">
         <div className="flex gap-8">
 
           {/* Filter sidebar */}
@@ -417,10 +417,10 @@ export default function ProgramsSearch() {
               <div className={cn(
                 "gap-5",
                 filters.view === "grid"
-                  ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
+                  ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
                   : "flex flex-col",
               )}>
-                {Array.from({ length: 6 }).map((_, i) => (
+                {Array.from({ length: 9 }).map((_, i) => (
                   <SkeletonCard key={i} view={filters.view} />
                 ))}
               </div>
@@ -430,7 +430,7 @@ export default function ProgramsSearch() {
               <div className={cn(
                 "gap-5",
                 filters.view === "grid"
-                  ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
+                  ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
                   : "flex flex-col",
               )}>
                 {pageItems.map((p) => (
@@ -449,15 +449,14 @@ export default function ProgramsSearch() {
             )}
 
             {/* Pagination */}
-            <ProgramPagination
-              page={filters.page}
-              total={allFiltered.length}
-              pageSize={PAGE_SIZE}
-              onChange={(p) => {
-                updateFilters({ page: p });
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-            />
+            {mounted && (
+              <ProgramLoadMore
+                shown={pageItems.length}
+                total={allFiltered.length}
+                step={PAGE_SIZE}
+                onLoadMore={() => updateFilters({ page: filters.page + 1 })}
+              />
+            )}
           </div>
         </div>
       </div>

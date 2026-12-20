@@ -136,7 +136,7 @@ export default function ProgramSavedDrawer({ programs, isOpen, onClose, onRemove
                           View Program <ArrowRight size={11} />
                         </Link>
                         <Link
-                          href="/apply"
+                          href={`/apply?program=${encodeURIComponent(p.slug)}`}
                           onClick={onClose}
                           className="flex items-center gap-1 px-4 py-1.5 rounded-lg border border-border text-xs font-medium text-navy/60 hover:text-navy hover:border-navy/20 transition-colors"
                         >
