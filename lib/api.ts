@@ -12,12 +12,19 @@ const CRM_API =
 
 export async function fetchPrograms(): Promise<Program[]> {
   try {
-    const res = await fetch(`${CRM_API}/public/programs`, {
-      next: { revalidate: 60 },
-    });
-    if (!res.ok) return STATIC_PROGRAMS;
-    const data = await res.json();
-    return ((data.data as Program[] | undefined)?.map(normalizeProgram) ?? STATIC_PROGRAMS);
+    // The CRM returns at most 100 per page, so read every page.
+    const all: Program[] = [];
+    for (let page = 1, last = 1; page <= last; page++) {
+      const res = await fetch(`${CRM_API}/public/programs?per_page=100&page=${page}`, {
+        next: { revalidate: 60 },
+      });
+      if (!res.ok) return STATIC_PROGRAMS;
+      const data = await res.json();
+      if (!data.data) return STATIC_PROGRAMS;
+      all.push(...(data.data as Program[]).map(normalizeProgram));
+      last = data.meta?.last_page ?? 1;
+    }
+    return all;
   } catch {
     return STATIC_PROGRAMS;
   }
